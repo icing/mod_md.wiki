@@ -60,3 +60,5 @@ Which is maybe not as bad as it sounds, since ```mod_md``` will just start all t
 The whole file ownership and permission flags thing does not apply to Windows. According to my incomplete understanding, you have specific _service users_ and define ACLs for them in the right places...but I honestly do not know.
 
 Short: if some Windows admin has recommendations how Windows Apache installations should be tweaked for ```mod_md``` storage, please write it here or on a blog somewhere.
+
+## But I need it somewhere else!
