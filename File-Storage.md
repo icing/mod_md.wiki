@@ -62,3 +62,11 @@ The whole file ownership and permission flags thing does not apply to Windows. A
 Short: if some Windows admin has recommendations how Windows Apache installations should be tweaked for ```mod_md``` storage, please write it here or on a blog somewhere.
 
 ## But I need it somewhere else!
+
+Not a problem. You can specify the complete path where your MD store should be located, simple use:
+
+```
+  MDStoreDir  /path/to/where/you/want
+```
+
+If you move it, change the config first, then move the directory, then restart the server right after.
