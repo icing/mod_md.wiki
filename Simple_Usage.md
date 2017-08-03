@@ -77,5 +77,5 @@ ManagedDomain your_domain.de www.your_domain.de mail.your_domain.de
 ```
 will obtain a certificate that is also valid for ```mail.your_domain.de``` even though your Apache will not serve any content for that.
 
-Information on where to find the certificate files and other things, you can look up in [the file storage](/mod_md/wiki/File_Storage). 
+Information on where to find the certificate files and other things, you can look up in [the file storage](File_Storage). 
 
