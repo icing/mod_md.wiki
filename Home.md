@@ -1,3 +1,7 @@
 ## Documentation 
 
- * [Simple Usage Scenarios](Simple_Usage)
+### Usage
+ * [Simple Scenarios](Simple_Usage)
+
+### Security
+ * [File System Store](File_Storage)
