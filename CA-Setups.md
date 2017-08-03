@@ -39,6 +39,25 @@ and select the challenge accordingly. Should that be wrong, use this configurati
 directive to force ```mod_md``` to a specific challenge type. The order you list it
 also gives preference, so you might want to change it just for that.
 
+## More CAs
 
+What do you do when you want one managed domain from Let's Encrypt and another
+from somewhere else? The configuration directives shown above can only be used
+in the _global_ config part and apply to all managed domains.
 
+Well, there is also ```ManagedDomain``` as a section. So you can write:
+
+```
+<ManagedDomain your_test_domain.de>
+  MDMember www.your_test_domain.de
+  MDCertificateAuthority https://acme-staging.api.letsencrypt.org/directory
+</ManagedDomain>
+
+<ManagedDomain your_real_domain.de>
+  MDCertificateAuthority https://acme-v01.api.letsencrypt.org/directory
+</ManagedDomain>
+```
+This makes ```mod_md``` use the _staging_ are from Let's Encrypt for your test domain and the real CA service (the one that makes green locks in browsers) for your real domain. This is nice for testing things, since staging is less strict in its rate limitations (before they lock you out).
+
+This way of using MD sections for local settings is usable with most, but not all configuration directives of ```mod_md```.
 
