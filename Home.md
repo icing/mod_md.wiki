@@ -7,6 +7,7 @@ This wiki documents features of ```mod_md``` and offers help in using it. Discus
  * [Edge Cases](Edge-Cases)
  * [Name Changes](Name-Changes)
  * [CA Setups](CA-Setups)
+ * [Command Line](Command-Line)
 
 ### Security
  * [File System Store](File-Storage)
