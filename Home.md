@@ -72,3 +72,25 @@ ManagedDomain your_domain.de www.your_domain.de
 The ```SSLCertificate*``` configurations are gone and you added a ```ManagedDomain``` with a list of host names (here, there are two, it could be just one or maybe ten).
 
 More examples and other documentation you can find in the usage topics above.
+
+## Limitations
+
+#### No Auto Restart when started as ```root```
+
+When ```httpd``` is started as ```root``` user by your system, as most *NIX distribution set it up, it is configured to have its children (the ones doing the actual work) run as a quite restricted user. On Ubuntu, this is commonly ```www-data```. This is good for security, obviously.
+
+```mod_md``` runs the ACME protocol also in these child processes and is therefore also restricted in the damages it can do. Which at the moment, also means it cannot signal the parent process to do a graceful restart. So, you will see a line in the error log that it was forbidden to do that. For now, in such a setup, you have to manually restart httpd for any certificate changes to take effect.
+
+#### Need to be reachable on port 80 and/or 443
+
+The ACME protocol _challenges_ your server to prove that it has control over the domains. There are several methods available. The ```http-01``` challenge works over port 80 (plain ```http:```) and the ```tls-sni-01``` works on port 443 (```https```). 
+
+#### Need a patched ```mod_ssl```
+
+Normally, you need to configure ```mod_ssl``` with ```SSLCertificateFile```, ```SSLCertificateKeyFile``` and ```SSLCertificateChainFile``` directive to tell it where to get this information it needs for the TLS protocol. You no longer need to do that now, as ```mod_md``` is in charge of these and will tell ```mod_ssl``` where to find them.
+
+#### Other Platforms
+
+I have only tested this on MacOS and Linux so far. It would be nice to hear from other platform. Especially Windows. Where someone needs to create a new build system. Sorry. Maybe that makes more sense to do when this code has landed in Apache subversion? 
+
+
