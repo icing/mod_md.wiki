@@ -11,6 +11,9 @@ This wiki documents features of ```mod_md``` and offers help in using it. Discus
 ### Security
  * [File System Store](File-Storage)
 
+### Installation
+ * [Into a 2.4.x server](2.4.x-Installation)
+
 ## What can I expect?
 
 When you have installed ```mod_md``` and the patched ```mod_ssl``` in your Apache
