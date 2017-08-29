@@ -16,9 +16,9 @@ ManagedDomain www.yyy.org bla.yyy.org
 ```
 will not work.
 
-### Missing Names
+### Missing Names in ```manual``` mode
 
-While one MD may cover several ```VirtualHost```s, it may never cover only _part of_ one. All ```ServerName``` and ```ServerAlias``` names must be listed.
+By default, a MD always accumulates all ```ServerName``` and ```ServerAlias``` domain names of all ```VirtualHost```s that it matches:
 
 ```
 ManagedDomain www.xxx.org
@@ -27,7 +27,16 @@ ManagedDomain www.xxx.org
   ServerAlias xxx.org
 </VirtualHost>
 ```
-will not work.
+will obtain a certificate match _both_ www.xxx.org and xxx.org. The following, however, will _not_ work:
+```
+ManagedDomain www.xxx.org manual
+<VirtualHost *:443>
+  ServerName  www.xxx.org
+  ServerAlias xxx.org
+</VirtualHost>
+```
+
+as the name xxx.org is missing. A MD needs to cover the names of a ```VirtualHost``` completely.
 
 ### Orphaned MDs
 
