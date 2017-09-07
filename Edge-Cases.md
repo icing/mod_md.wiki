@@ -27,7 +27,7 @@ ManagedDomain www.xxx.org
   ServerAlias xxx.org
 </VirtualHost>
 ```
-will obtain a certificate match _both_ www.xxx.org and xxx.org. The following, however, will _not_ work:
+will obtain a certificate matching _both_ www.xxx.org and xxx.org. The following, however, will _not_ work:
 ```
 ManagedDomain www.xxx.org manual
 <VirtualHost *:443>
