@@ -121,7 +121,7 @@ MDRenewWindow   30s
 ```
 but 30 seconds might be cutting things a little close.
 
-or you may specify another precentage:
+Or you may specify another precentage:
 ```
 MDRenewWindow   10%
 ```
