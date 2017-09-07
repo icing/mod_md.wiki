@@ -6,7 +6,7 @@ When all is done as I would like it to be, you just add a single line to your Ap
 to your Apache configuration and ```mod_md``` will get you a certificate from Let's Encrypt, install it in your file system and restart the server to activate it. It will the peridically 
 check if all is fine and, 14 days before the certificate expires, get you a new one.
 
-(***Attention:*** before you head off and add this to your server, see the list of current [limitations](#limitations)! Also, by ***default right now*** certificates are retrieved from the Let's Encrypt _staging_ environment. Which is a playground. When this thing really gets production ready, I will change  this default. Now you need to do that explicitly, if you feel so brave. See under ***Advanced Usage***)
+(***Attention:*** before you head off and add this to your server, see the list of current [limitations](#limitations)!)
 
 (***More Attention:*** if you want to play around with this now, nothing will work until you agree to Let's Encrypt's [Terms of Service](#terms-of-service) and give a [Contact Email Address](#contact-information).
 
@@ -92,10 +92,9 @@ The configuration directives
 The default now is
 
 ```
-MDCertificateAuthority  https://acme-staging.api.letsencrypt.org/directory
+MDCertificateAuthority  https://acme-v01.api.letsencrypt.org/directory
 MDCertificateProtocol   ACME
 ```
-When this becomes production ready, the default will be changed to ```https://acme-v01.api.letsencrypt.org/directory``` which hands out _real_ certificates.
 
 ### Drive Mode
 
@@ -110,7 +109,7 @@ where, unsurprisingly, ```mod_md``` will do its best to automate everything. The
 
 ### When to Renew
 
-Normally, certificates are valid for around 90 days and ```mod_md``` will renew them the earliest 14 days before they expire. If you think this is too close, you can specify the number of days, as in:
+Normally, certificates are valid for around 90 days and ```mod_md``` will renew them the earliest 33% of their complete lifetime before they expire (so for 90 days validity, 30 days before it expires). If you think this is not what you need, you can specify either the exact time, as in:
 
 ```
 MDRenewWindow   21d
@@ -121,6 +120,11 @@ or as in
 MDRenewWindow   30s
 ```
 but 30 seconds might be cutting things a little close.
+
+or you may specify another precentage:
+```
+MDRenewWindow   10%
+```
 
 ### When and how often does it check?
 
