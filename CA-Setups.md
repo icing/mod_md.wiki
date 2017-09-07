@@ -14,8 +14,9 @@ from [Let's Encrypt](https://letsencrypt.org) in the most easiest way.
 Specifically, these settings are as if your write:
 
 ```
-MDCertificateAuthority https://acme-staging.api.letsencrypt.org/directory
-# future versions will default to https://acme-v01.api.letsencrypt.org/directory
+MDCertificateAuthority https://acme-v01.api.letsencrypt.org/directory
+# If you prefer to just do some test runs, use 
+# MDCertificateAuthority https://acme-staging.api.letsencrypt.org/directory
 
 MDCertificateProtocol ACME
 # the protocol supported by LE in 2017
@@ -60,4 +61,3 @@ Well, there is also ```ManagedDomain``` as a section. So you can write:
 This makes ```mod_md``` use the _staging_ are from Let's Encrypt for your test domain and the real CA service (the one that makes green locks in browsers) for your real domain. This is nice for testing things, since staging is less strict in its rate limitations (before they lock you out).
 
 This way of using MD sections for local settings is usable with most, but not all configuration directives of ```mod_md```.
-
