@@ -22,10 +22,9 @@ When you look inside ```domains``` you see files like:
 
 ```
 md/domains/your_domain.de
-  +- chain.pem            # all certificates between your and a trusted root cert
   +- md.json              # all info about the managed domain itself
-  +- cert.pem             # the certificate
-  +- pkey.pem             # the private key, unencrypted
+  +- pubcert.pem          # the certificate, plus the 'chain', e.g. all intermediate ones
+  +- privkey.pem          # the private key, unencrypted
 ```
 All these files belong to the user that _starts_ your server and, on most platforms, are only read/writeable by that user. On Ubuntu, this is ```root```. Since you probably heard that the internet is a dangerous place, the Apache ```httpd``` will switch to another user for its traffic serving processes. So, when something bad comes in, it can also use privileges from that user, not ```root```.
 
