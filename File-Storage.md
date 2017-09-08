@@ -50,7 +50,7 @@ Should you ever find out that there was a mistake, you can find the old director
 
 ## How is that Secure?
 
-The _unencrypted_ private keys (the files named ```pkey.pem```) are inside the directory ```domains``` and are only readable by ```root```. The ACME account keys, however, are readable by everyone. But that is ok, since the account keys are stored _encrypted_ (for experts: AES_256_CBC with a 48 byte key). And also the keys stored in ```staging``` are encrypted.
+The _unencrypted_ private keys (the files named ```privkey.pem```) are inside the directory ```domains``` and are only readable by ```root```. The ACME account keys, however, are readable by everyone. But that is ok, since the account keys are stored _encrypted_ (for experts: AES_256_CBC with a 48 byte key). And also the keys stored in ```staging``` are encrypted.
 
 The 48 bytes key to decrypt these is stored in the file ```md_store.json``` which is created when ```mod_md``` initialises the store. ***You do not want to lose that file!*** If you lose it, all the certificates you have in your store become useless - even the archived ones. 
 
