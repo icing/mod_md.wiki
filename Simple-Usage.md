@@ -19,7 +19,7 @@ You have a virtual host defined like this:
 then you could change it to this:
 
 ```
-ManagedDomain your_domain.de www.your_domain.de
+ManagedDomain your_domain.de
 
 <VirtualHost *:443>
     ServerName www.your_domain.de
@@ -29,7 +29,7 @@ ManagedDomain your_domain.de www.your_domain.de
     ...
 </VirtualHost>
 ```
-The ```SSLCertificate*``` configurations are gone and you added a ```ManagedDomain``` with a list of host names (here, there are two, it could be just one or maybe ten).
+The ```SSLCertificate*``` configurations are gone and you added a ```ManagedDomain``` with a list of host names.
 
 ### There can be many
 
