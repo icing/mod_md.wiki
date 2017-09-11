@@ -1,3 +1,7 @@
+Regular mod_md documentation can be found in [Apache httpd 'trunk'](https://httpd.apache.org/docs/trunk/mod/mod_md.html)
+
+## Basic configuration
+
 When all is done as I would like it to be, you just add a single line to your Apache config and that's it. Suppose you own the domains ```example.org``` and ```www.example.org``` and have an Apache reachable under this domain, then you'd add
 
 ```
@@ -66,7 +70,63 @@ Also, you do not _have to_ use the same certificate:
 ```
 will create two separate certificates.
 
-### Terms of Service
+# Directives
+
+* ManagedDomain
+* <ManagedDomain>
+* MDCAChallenges
+* MDCertificateAgreement
+* MDCertificateAuthority
+* MDCertificateProtocol
+* MDDriveMode
+* MDMember
+* MDMembers
+* MDPortMap
+* MDPrivateKeys
+* MDHttpProxy
+* MDRenewWindow
+* MDStoreDir
+
+## ManagedDomain
+
+***Define list of domain names that belong to one group***
+`ManagedDomain dns-name [ other-dns-name... ]`
+
+Can be repeated multiple times. All dns-names listed in a ManagedDomain will be Subject Alternative Names in the certificate.
+
+## <ManagedDomain> / MD Specific Settings
+
+*Container for directives applied to the same managed domains*
+`<ManagedDomain dns-name [ other-dns-name... ]>...</ManagedDomain>`
+
+All the configuration settings discussed should be done in the global server configuration. But you can still make settings _specific_ to a particular Managed Domain:
+
+```
+<ManagedDomain example.org>
+    MDMember www.example.org
+    MDDriveMode manual
+    MDCertificateAuthority   https://someotherca.com/ACME
+</ManagedDomain>
+```
+
+This allows you to have one domain from Let's Encrypt and a second from some other provider. Or also Let's Encrypt, but using another protocol (version).
+
+## MDCAChallenges
+
+***Type of ACME challenge***
+`MDCAChallenges name [ name ... ]`
+Default: `tls-sni-01 http-01`
+
+Currently implemented are `tls-sni-01` and `http-01` challenge methods.
+
+## MDCertificateAgreement / Terms of Service
+
+***The URL of the Terms-of-Service document, that the CA server requires you to accept***
+`MDCertificateAgreement url-of-terms-of-service`
+Default: `empty` to force manually accepting agreement
+
+Currently no default. You ***MUST*** manually add (and thus accept) the agreement.
+For LetsEncrypt the current agremeement is `https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf`
 
 When you use ```mod_md``` you become a customer of the CA (e.g. Let's Encrypt) and that means you need to read and agree to their Terms of Service, so that you understand what they offer and what they might exclude or require from you. It's a legal thing.
 
@@ -77,26 +137,29 @@ MDCertificateAgreement <url-of-terms-of-service>
 ```
 In case of Let's Encrypt, their current [Terms of Service are here](https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf). Those terms might (and probably will) change over time. So, the certificate renewal might require you to update this agreement URL.
 
-### Contact Information
+## MDCertificateAuthority
 
-Also, the ACME protocol requires you to give a contact url when you sign up. Currently, Let's Encrypt wants an email address (and it will use it to inform you about renewals or changed terms of service). ```mod_md``` uses the ```ServerAdmin``` email in your Apache configuration, so please specify the correct address there.
+***The URL of the ACME CA service***
+`MDCertificateAuthority url`
+Default: `https://acme-v01.api.letsencrypt.org/directory`
 
-## Advanced Usage
+The URL where the CA offers its service.
+Staging: `https://acme-staging.api.letsencrypt.org/directory`
+Production: `https://acme-v01.api.letsencrypt.org/directory` 
 
-### Certificate Authority and Protocol
+## MDCertificateProtocol
 
-The configuration directives
-  * ```MDCertificateAuthority``` gives the URL where the certificate protocol can be reached.
-  * ```MDCertificateProtocol``` specifies the protocol used (only ```ACME``` supported for now)
+***The protocol to use with the CA***
+`MDCertificateProtocol protocol`
+Default: `ACME`
 
-The default now is
+Currently only ACME (LetsEncrypt) is implemented.
 
-```
-MDCertificateAuthority  https://acme-v01.api.letsencrypt.org/directory
-MDCertificateProtocol   ACME
-```
+## MDDriveMode / Drive Mode
 
-### Drive Mode
+***Controls when `mod_md` will try to obtain/renew certificates.***
+`MDDriveMode always|auto|manual`
+Default: `auto`
 
 ```mod_md``` calls it _driving_ a protocol/domain to obtain the certificates. And there are two separate modes, the default being:
 
@@ -107,24 +170,67 @@ where, unsurprisingly, ```mod_md``` will do its best to automate everything. The
 
 (***Note***: ```auto``` drive mode requires ```mod_watchdog``` to be active in your server.)
 
-### When to Renew
+## MDMember
 
-Normally, certificates are valid for around 90 days and ```mod_md``` will renew them the earliest 33% of their complete lifetime before they expire (so for 90 days validity, 30 days before it expires). If you think this is not what you need, you can specify either the exact time, as in:
+***Additional hostname for the managed domain***
+MDMember hostname
 
-```
-MDRenewWindow   21d
-```
+Alternative to `ManagedDomain`
+
+## MDMembers
+
+***Controls if `ServerAlias` name are automatically added***
+`MDMembers auto|manual`
+Default: `auto`
+
+Defines if ServerName and ServerAlias names of a VirtualHost are automatically added to the members of a Managed Domain or not.
+
+## MDPortMap
+
+***Map external to internal ports***
+`MDPortMap map1 [ map2 ]`
+Default: `80:80 443:443`
+
+With MDPortMap you can tell it which 'Internet port' corresponds to which local port. A map is composed of external:internal port numbers.
+
+## MDPrivateKeys
+
+***Control type and size of keys***
+`MDPrivateKeys type [ params... ]`
+Default: 'RSA 2048'
+
+Currenlty only supports RSA. `param` selects size of the key.
+Default is `RSA 2048`, use `RSA 4096` for 4k keys.
+
+## MDHttpProxy
+
+***The URL of the http-proxy to use***
+`MDHttpProxy url` 
+
+Use a proxy (on `url`) to connect to the MDCertificateAuthority url. Use if your webserver has no outbound connectivity in combination with your forward proxy.
+
+## MDRenewWindow / When to renew
+
+***Control when the certificate will be renewed***
+`MDRenewWindow duration`
+Default: 14d
+
+If the validity of the certificate falls below `duration`, `mod_md` will get a new signed certificate.
+
+Normally, certificates are valid for around 90 days and `mod_md` will renew them the earliest 33% of their complete lifetime before they expire (so for 90 days validity, 30 days before it expires). If you think this is not what you need, you can specify either the exact time, as in:
+
+> MDRenewWindow   21d
+
 or as in
 
-```
-MDRenewWindow   30s
-```
+> MDRenewWindow   30s
+
 but 30 seconds might be cutting things a little close.
 
 Or you may specify another precentage:
-```
-MDRenewWindow   10%
-```
+
+> MDRenewWindow   10%
+
 
 ### When and how often does it check?
 
@@ -136,15 +242,15 @@ If a Managed Domain does not have all information, it will answer all requests w
 
 Expired certificates will continue being used until a replacement is available. So, when your server clock freaks out, nothing gets thrown away automatically. Also, speaking of throwing things away: ```mod_md``` keeps a copy of previous certificates/keys when it renews a domain. You have those files as part of your backups, right?
 
-### MD Specific Settings
+## MDStoreDir
 
-All the configuration settings discussed so far should be done in the global server configuration. But you can still make settings _specific_ to a particular Managed Domain:
+***Location for the mod_md files***
+`MDStoreDir path`
+Default: `md`
 
-```
-<ManagedDomain example.org>
-    MDMember www.example.org
-    MDDriveMode manual
-    MDCertificateAuthority   https://someotherca.com/ACME
-</ManagedDomain>
-```
-This allows you to have one domain from Let's Encrypt and a second from some other provider. Or also Let's Encrypt, but using another protocol (version).
+This is where `mod_md` will store all the files (i.e. account key, private keys and certs etc.)
+The path is relevant to `ServerRoot`.
+
+## ServerAdmin / Contact Information
+
+Also, the ACME protocol requires you to give a contact url when you sign up. Currently, Let's Encrypt wants an email address (and it will use it to inform you about renewals or changed terms of service). ```mod_md``` uses the ```ServerAdmin``` email in your Apache configuration, so please specify the correct address there.
