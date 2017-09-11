@@ -199,7 +199,7 @@ With MDPortMap you can tell it which 'Internet port' corresponds to which local 
 `MDPrivateKeys type [ params... ]`<BR/>
 Default: 'RSA 2048'
 
-Currenlty only supports RSA. `param` selects size of the key. Use `RSA 4096` for 4k keys.
+Currently only supports RSA. `param` selects size of the key. Use `RSA 4096` for 4k keys.
 
 ## MDHttpProxy
 
