@@ -21,7 +21,7 @@ MDCertificateAuthority https://acme-v01.api.letsencrypt.org/directory
 MDCertificateProtocol ACME
 # the protocol supported by LE in 2017
 
-MDCAChallenges tls-sni-01 http-01
+MDCAChallenges http-01 tls-sni-01
 # which ACME challenge types shall be used
 ```
 
