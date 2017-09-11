@@ -5,7 +5,7 @@ Regular mod_md documentation can be found in [Apache httpd 'trunk'](https://http
 When all is done as I would like it to be, you just add a single line to your Apache config and that's it. Suppose you own the domains ```example.org``` and ```www.example.org``` and have an Apache reachable under this domain, then you'd add
 
 ```
-  ManagedDomain example.org www.example.org
+  ManagedDomain example.org
 ```
 to your Apache configuration and ```mod_md``` will get you a certificate from Let's Encrypt, install it in your file system and restart the server to activate it. It will the peridically 
 check if all is fine and, 14 days before the certificate expires, get you a new one.
