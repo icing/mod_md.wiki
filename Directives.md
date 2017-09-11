@@ -72,31 +72,31 @@ will create two separate certificates.
 
 # Directives
 
-* ManagedDomain
-* <ManagedDomain>
-* MDCAChallenges
-* MDCertificateAgreement
-* MDCertificateAuthority
-* MDCertificateProtocol
-* MDDriveMode
-* MDMember
-* MDMembers
-* MDPortMap
-* MDPrivateKeys
-* MDHttpProxy
-* MDRenewWindow
-* MDStoreDir
+* [ManagedDomain](#manageddomain)
+* [\<ManagedDomain\>](#manageddomain--md-specific-settings)
+* [MDCAChallenges](#mdcachallenges)
+* [MDCertificateAgreement](##mdcertificateagreement--terms-of-service)
+* [MDCertificateAuthority](#mdcertificateauthority)
+* [MDCertificateProtocol](#mdcertificateprotocol)
+* [MDDriveMode](#mddrivemode--drive-mode)
+* [MDMember](#mdmember)
+* [MDMembers](#mdmembers)
+* [MDPortMap](#mdportmap)
+* [MDPrivateKeys](#mdprivatekeys)
+* [MDHttpProxy](#mdhttpproxy)
+* [MDRenewWindow](#mdrenewwindow--when-to-renew)
+* [MDStoreDir](#mdstoredir)
 
 ## ManagedDomain
 
-***Define list of domain names that belong to one group***
+***Define list of domain names that belong to one group***<BR/>
 `ManagedDomain dns-name [ other-dns-name... ]`
 
 Can be repeated multiple times. All dns-names listed in a ManagedDomain will be Subject Alternative Names in the certificate.
 
-## <ManagedDomain> / MD Specific Settings
+## \<ManagedDomain\> / MD Specific Settings
 
-*Container for directives applied to the same managed domains*
+***Container for directives applied to the same managed domains***<BR/>
 `<ManagedDomain dns-name [ other-dns-name... ]>...</ManagedDomain>`
 
 All the configuration settings discussed should be done in the global server configuration. But you can still make settings _specific_ to a particular Managed Domain:
@@ -113,16 +113,16 @@ This allows you to have one domain from Let's Encrypt and a second from some oth
 
 ## MDCAChallenges
 
-***Type of ACME challenge***
-`MDCAChallenges name [ name ... ]`
+***Type of ACME challenge***<BR/>
+`MDCAChallenges name [ name ... ]`<BR/>
 Default: `tls-sni-01 http-01`
 
 Currently implemented are `tls-sni-01` and `http-01` challenge methods.
 
 ## MDCertificateAgreement / Terms of Service
 
-***The URL of the Terms-of-Service document, that the CA server requires you to accept***
-`MDCertificateAgreement url-of-terms-of-service`
+***The URL of the Terms-of-Service document, that the CA server requires you to accept***<BR/>
+`MDCertificateAgreement url-of-terms-of-service`<BR/>
 Default: `empty` to force manually accepting agreement
 
 Currently no default. You ***MUST*** manually add (and thus accept) the agreement.
@@ -139,26 +139,26 @@ In case of Let's Encrypt, their current [Terms of Service are here](https://lets
 
 ## MDCertificateAuthority
 
-***The URL of the ACME CA service***
-`MDCertificateAuthority url`
+***The URL of the ACME CA service***<BR/>
+`MDCertificateAuthority url`<BR/>
 Default: `https://acme-v01.api.letsencrypt.org/directory`
 
-The URL where the CA offers its service.
-Staging: `https://acme-staging.api.letsencrypt.org/directory`
+The URL where the CA offers its service.<BR/>
+Staging: `https://acme-staging.api.letsencrypt.org/directory`<BR/>
 Production: `https://acme-v01.api.letsencrypt.org/directory` 
 
 ## MDCertificateProtocol
 
-***The protocol to use with the CA***
-`MDCertificateProtocol protocol`
+***The protocol to use with the CA***<BR/>
+`MDCertificateProtocol protocol`<BR/>
 Default: `ACME`
 
 Currently only ACME (LetsEncrypt) is implemented.
 
 ## MDDriveMode / Drive Mode
 
-***Controls when `mod_md` will try to obtain/renew certificates.***
-`MDDriveMode always|auto|manual`
+***Controls when `mod_md` will try to obtain/renew certificates***<BR/>
+`MDDriveMode always|auto|manual`<BR/>
 Default: `auto`
 
 ```mod_md``` calls it _driving_ a protocol/domain to obtain the certificates. And there are two separate modes, the default being:
@@ -172,65 +172,63 @@ where, unsurprisingly, ```mod_md``` will do its best to automate everything. The
 
 ## MDMember
 
-***Additional hostname for the managed domain***
-MDMember hostname
+***Additional hostname for the managed domain***<BR/>
+`MDMember hostname`
 
 Alternative to `ManagedDomain`
 
 ## MDMembers
 
-***Controls if `ServerAlias` name are automatically added***
-`MDMembers auto|manual`
+***Controls if `ServerAlias` name are automatically added***<BR/>
+`MDMembers auto|manual`<BR/>
 Default: `auto`
 
 Defines if ServerName and ServerAlias names of a VirtualHost are automatically added to the members of a Managed Domain or not.
 
 ## MDPortMap
 
-***Map external to internal ports***
-`MDPortMap map1 [ map2 ]`
+***Map external to internal ports***<BR/>
+`MDPortMap map1 [ map2 ]`<BR/>
 Default: `80:80 443:443`
 
 With MDPortMap you can tell it which 'Internet port' corresponds to which local port. A map is composed of external:internal port numbers.
 
 ## MDPrivateKeys
 
-***Control type and size of keys***
-`MDPrivateKeys type [ params... ]`
+***Control type and size of keys***<BR/>
+`MDPrivateKeys type [ params... ]`<BR/>
 Default: 'RSA 2048'
 
-Currenlty only supports RSA. `param` selects size of the key.
-Default is `RSA 2048`, use `RSA 4096` for 4k keys.
+Currenlty only supports RSA. `param` selects size of the key. Use `RSA 4096` for 4k keys.
 
 ## MDHttpProxy
 
-***The URL of the http-proxy to use***
+***The URL of the http-proxy to use***<BR/>
 `MDHttpProxy url` 
 
 Use a proxy (on `url`) to connect to the MDCertificateAuthority url. Use if your webserver has no outbound connectivity in combination with your forward proxy.
 
 ## MDRenewWindow / When to renew
 
-***Control when the certificate will be renewed***
-`MDRenewWindow duration`
+***Control when the certificate will be renewed***<BR/>
+`MDRenewWindow duration`<BR/>
 Default: 14d
 
 If the validity of the certificate falls below `duration`, `mod_md` will get a new signed certificate.
 
 Normally, certificates are valid for around 90 days and `mod_md` will renew them the earliest 33% of their complete lifetime before they expire (so for 90 days validity, 30 days before it expires). If you think this is not what you need, you can specify either the exact time, as in:
-
-> MDRenewWindow   21d
-
+```
+MDRenewWindow   21d
+```
 or as in
-
-> MDRenewWindow   30s
-
-but 30 seconds might be cutting things a little close.
-
+```
+MDRenewWindow   30s
+```
+but 30 seconds might be cutting things a little close.<BR/>
 Or you may specify another precentage:
-
-> MDRenewWindow   10%
-
+```
+MDRenewWindow   10%
+```
 
 ### When and how often does it check?
 
@@ -244,11 +242,11 @@ Expired certificates will continue being used until a replacement is available. 
 
 ## MDStoreDir
 
-***Location for the mod_md files***
-`MDStoreDir path`
+***Location for the mod_md files***<BR/>
+`MDStoreDir path`<BR/>
 Default: `md`
 
-This is where `mod_md` will store all the files (i.e. account key, private keys and certs etc.)
+This is where `mod_md` will store all the files (i.e. account key, private keys and certs etc.)<BR/>
 The path is relevant to `ServerRoot`.
 
 ## ServerAdmin / Contact Information
