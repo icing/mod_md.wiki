@@ -240,6 +240,33 @@ If a Managed Domain does not have all information, it will answer all requests w
 
 Expired certificates will continue being used until a replacement is available. So, when your server clock freaks out, nothing gets thrown away automatically. Also, speaking of throwing things away: ```mod_md``` keeps a copy of previous certificates/keys when it renews a domain. You have those files as part of your backups, right?
 
+## MDRequireHttps
+
+This is a convenience directive to ease ```http:``` to ```https:``` migration of your Managed Domains. With
+
+```
+MDRequireHttps temporary
+```
+
+you announce that you want all traffic via ```http:``` URLs to be _redirected_ to the ```https:``` ones, for now. If you want client to no longer use the ```http:``` URLs, configure
+
+```
+MDRequireHttps permanent
+```
+
+***This only works if your domains are reachable on the standard https port 443!***
+
+You can achieve the same with ```mod_alias``` and some ```Redirect``` configuration, basically. If you do it yourself, please make sure to exclude the paths ```/.well-known/*``` from your redirection, otherwise ```mod_md``` might have trouble signing on new certificates.
+
+If you set this globally, it applies to all managed domains. If you want it for a specific domain only, use
+
+```
+<ManagedDomain xxx.yyy>
+  MDRequireHttps permanent
+</ManagedDomain>
+```
+
+
 ## MDStoreDir
 
 ***Location for the mod_md files***<BR/>
