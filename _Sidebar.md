@@ -13,4 +13,5 @@
 * [MDPrivateKeys](Directives#mdprivatekeys)
 * [MDHttpProxy](Directives#mdhttpproxy)
 * [MDRenewWindow](Directives#mdrenewwindow--when-to-renew)
+* [MDRequireHttps](Directives#mdrequirehttps)
 * [MDStoreDir](Directives#mdstoredir)
