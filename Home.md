@@ -4,6 +4,7 @@ This wiki documents features of ```mod_md``` and offers help in using it. Discus
 
 ### Usage
  * [Simple Scenarios](Simple-Usage)
+ * [Migration from ```http:``` to ```https:```](Migration)
  * [Edge Cases](Edge-Cases)
  * [Name Changes](Name-Changes)
  * [CA Setups](CA-Setups)
