@@ -98,7 +98,7 @@ Listen 443
 Include global-and-module-stuff.conf
 
 SSLPolicy modern
-SSLEngine *.443
+SSLEngine *:443
 
 ManagedDomain www.mydomain.org
 MDRequireHttps permanent
