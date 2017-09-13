@@ -219,7 +219,7 @@ Use a proxy (on `url`) to connect to the MDCertificateAuthority url. Use if your
 
 ***Control when the certificate will be renewed***<BR/>
 `MDRenewWindow duration`<BR/>
-Default: 14d
+Default: 33%
 
 If the validity of the certificate falls below `duration`, `mod_md` will get a new signed certificate.
 
