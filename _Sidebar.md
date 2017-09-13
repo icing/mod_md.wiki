@@ -9,6 +9,7 @@
 * [MDDriveMode](Directives#mddrivemode--drive-mode)
 * [MDMember](Directives#mdmember)
 * [MDMembers](Directives#mdmembers)
+* [MDMustStaple](Directives#mdmuststaple)
 * [MDPortMap](Directives#mdportmap)
 * [MDPrivateKeys](Directives#mdprivatekeys)
 * [MDHttpProxy](Directives#mdhttpproxy)
