@@ -110,3 +110,5 @@ MDRequireHttps permanent
    ...
 </VirtualHost>
 ```
+
+For this to work, you need to give address wildcards to ```SSLEngine```. Please check your server documentation if that feature is already included.
