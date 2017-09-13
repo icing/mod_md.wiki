@@ -185,6 +185,13 @@ Default: `auto`
 
 Defines if ServerName and ServerAlias names of a VirtualHost are automatically added to the members of a Managed Domain or not.
 
+## MDMustStaple
+
+`MDMustStaple on|off`<BR/>
+Default: `off`
+
+Defines if newly requested certificate should have the OCSP Must Staple flag set or not. If a certificate has this flag, the server is ***required*** to send a OCSP stapling response to every client. This only works if you configure ```mod_ssl``` to generate this (see [SSLUseStapling](https://httpd.apache.org/docs/current/en/mod/mod_ssl.html#sslusestapling) and friends).
+
 ## MDPortMap
 
 ***Map external to internal ports***<BR/>
