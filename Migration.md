@@ -106,7 +106,6 @@ MDRequireHttps permanent
 <VirtualHost *:443 *:80>
    ServerName www.mydomain.org
    DocumentRoot "mydomain/htdocs"
-   SSLEngine on
    ...
 </VirtualHost>
 ```
