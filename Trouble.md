@@ -13,7 +13,8 @@ which gives you quite some information about what the module is doing. ```md:inf
 A typical log entry that tells your Managed Domain is well looks like this:
 
 ```
-[DateTime] [md:debug] [pid NNN:tid nnnn] mod_md.c(633): AH10053: md(eissing.org): is complete, cert expires Tue, 07 Nov 2017 08:01:00 GMT
+[DateTime] [md:debug] [pid NNN:tid nnnn] mod_md.c(633): \
+  AH10053: md(eissing.org): is complete, cert expires Tue, 07 Nov 2017 08:01:00 GMT
 ```
 
 This means that the MD ```eissing.org``` has everything and that the certificate expires on November 7th. Some time before this, ```mod_md``` will try to get another certificate and replace the existing one.
@@ -21,13 +22,18 @@ This means that the MD ```eissing.org``` has everything and that the certificate
 When certificates have been retrieved and need activation, a log entry at level ```Notice``` is done:
 
 ```
-[DateTime] [md:notice] [pid NNN:tid nnnn] AH10059: The Managed Domain eissing.org has been setup and changes will be activated on next (graceful) server restart.
+[DateTime] [md:notice] [pid NNN:tid nnnn] AH10059: \
+  The Managed Domain eissing.org has been setup and \
+  changes will be activated on next (graceful) server restart.
 ```
 
 which means you should make a reload (graceful restart) at the next convenient time. You might also encounter a variation of this log message, such as:
 
 ```
-[DateTime] [md:notice] [pid NNN:tid nnnn] AH10051: eissing.org: has been renewed successfully and should be activated at Thu, 14 Sep 2017 13:18:00 GMT (this requires a server restart latest in 23:00:26 hours)
+[DateTime] [md:notice] [pid NNN:tid nnnn] AH10051: \
+  eissing.org: has been renewed successfully and should \
+  be activated at Thu, 14 Sep 2017 13:18:00 GMT (this \
+  requires a server restart latest in 23:00:26 hours) \
 ```
 
 This message is logged when your MD has a still valid certificate, but a new one was retrieved and is ready to replace the existing one. There is no need to do that right away, but it would be nice to do that at the time listed. ```mod_md``` uses a 24 hour grace period here when exchanging two valid certificates, because clients with a wrong clock or timezone setting might reject the new certificate on the day it was issued.
@@ -35,7 +41,8 @@ This message is logged when your MD has a still valid certificate, but a new one
 Periodically, you will also see this in your logs:
 
 ```
-[DateTime] [md:debug] [pid NNN:tid nnnn] mod_md.c(700): AH: next run in 11:59:59 hours
+[DateTime] [md:debug] [pid NNN:tid nnnn] mod_md.c(700): \
+  AH10057: next run in 11:59:59 hours
 ```
 
 because ```mod_md``` tries to run at least twice a day and check if everything is fine.
@@ -44,4 +51,3 @@ because ```mod_md``` tries to run at least twice a day and check if everything i
 ## The Bad
 
 ## The Ugly
-
