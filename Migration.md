@@ -26,7 +26,7 @@ Which serves files (or whatever additionally you have configured) from the direc
 
 ## Phase in ```https:```
 
-When you enable ```mod_md``` and ```mod_ssl``` in your server, you can change this to the following setup:
+When you enable ```mod_md```, ```mod_ssl``` and ```mod_watchdog``` in your server, you can change this to the following setup:
 
 ```
 Listen 80
