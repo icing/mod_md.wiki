@@ -17,7 +17,7 @@ A typical log entry that tells your Managed Domain is well looks like this:
   AH10053: md(eissing.org): is complete, cert expires Tue, 07 Nov 2017 08:01:00 GMT
 ```
 
-This means that the MD ```eissing.org``` has everything and that the certificate expires on November 7th. Some time before this, ```mod_md``` will try to get another certificate and replace the existing one.
+This means that the MD ```eissing.org``` has everything it needs and that the certificate expires on November 7th. Some time before this, ```mod_md``` will try to get another certificate and replace the existing one.
 
 When certificates have been retrieved and need activation, a log entry at level ```Notice``` is done:
 
