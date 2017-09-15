@@ -59,3 +59,19 @@ When things go slightly wrong or do not look correct, ```mod_md``` logs a messag
  * _Errored_: if files for an MD could not be loaded or had the wrong format, ```mod_md``` logs a warning and will ignore this MD until the next restart.
 
 ## The Ugly
+
+### Version Mismatch
+
+```mod_md``` keeps version information in the file system so that it can detect data from an older version of itself that need upgrading. When it encounters a store version from the future, e.g. from a ```mod_md``` version higher than itself, it fails hard.
+
+This sounds more troublesome that it really is as store versions are not the same as module versions. Store version change rarely and you can often switch between different module versions without any issues. But they _may_ and eventually _will_ change. Always have a backup of your important data!
+
+### Corrupted/Missing Files
+
+When you accidentally delete (part of) your ```mod_md``` store, there are files that can be recovered (simply by signing up for new certificates) and files that will render the others invalid. The most important file is the top level ```md_store.json``` as that one holds encryption information for several of the key files. Therefore: always have a backup of your important data!
+
+The good news is: there is nothing really that cannot be generated anew. If you remove the complete store and restart the server, ```mod_md``` will generate everything again, eventually. There are limits against abuse enforced by the CA. If Let's Encrypt sees too frequent request for a domain name, it will block you for a while.
+
+### Let's Encrypt is down/unreachable
+
+This could be really ugly for the Internet. It can cause trouble for your site if you used OCSP Stapling (and ```MDMustStaple on```), but otherwise the certificates you have remain valid. Signing up for new certs is, by default, done weeks in advance. You will see errors in the log that contacting the CA was unsuccessful. ```mod_md``` has a retry strategy that delays repeated attempts up to an hour.
