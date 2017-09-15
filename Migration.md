@@ -88,7 +88,7 @@ This gives users better performance and improved security as they start using ``
 
 ## Simplify
 
-When this all worked and your visitors are happy, you may want to cleanup your configuration a bit. With a modern Apache httpd, you may fold the 2 ```VirtualHost```s back into one:
+When this all worked and your visitors are happy, you may want to cleanup your configuration a bit. With a modern (development, not yet released) Apache httpd, you may fold the 2 ```VirtualHost```s back into one:
 
 ```
 Listen 80
