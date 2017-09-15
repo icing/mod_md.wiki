@@ -50,4 +50,12 @@ because ```mod_md``` tries to run at least twice a day and check if everything i
 
 ## The Bad
 
+When things go slightly wrong or do not look correct, ```mod_md``` logs a message at ```ERR``` or ```WARNING``` level. This can be an error accessing the file system, an unexpected result when talking to the Certificate Authority or some misconfigurations:
+
+ * _Missing_: a Managed Domain cannot be further processed because there is information missing that you need to provide. The common mistake here is that you have no ```MDCertificateAgreement``` configured or that the configured URL is not the one the CA (e.g. Let's Encrypt) wants to see.
+ * _Forgotten_: you once configured a Managed Domain X. It has been stored in the file system. But the current Apache configuration no longer mentions X! If your server no longer serves X, you should remove X from ```mod_md```'s store (default is ```$ServerRoot/md/domains/X```). But maybe you just misspelled a ```ServerName```in a virtual host configuration? Better check.
+ * _Orphaned_: you have configured a Managed Domain X, but there is no ```VirtualHost``` with ```ServerName``` or ```ServerAlias``` of that name. This might be what you want, but it could be a misspelling or a no longer needed MD.
+ * _TooDumb_: ```mod_md``` has trouble understanding what you want. For example, you configured ```MDRequireHttps``` for X, but there is no virtual host for X that matches to the https port.
+ * _Errored_: if files for an MD could not be loaded or had the wrong format, ```mod_md``` logs a warning and will ignore this MD until the next restart.
+
 ## The Ugly
