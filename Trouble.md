@@ -75,3 +75,19 @@ The good news is: there is nothing really that cannot be generated anew. If you 
 ### Let's Encrypt is down/unreachable
 
 This could be really ugly for the Internet. It can cause trouble for your site if you used OCSP Stapling (and ```MDMustStaple on```), but otherwise the certificates you have remain valid. Signing up for new certs is, by default, done weeks in advance. You will see errors in the log that contacting the CA was unsuccessful. ```mod_md``` has a retry strategy that delays repeated attempts up to an hour.
+
+### Let's Encrypt Refuses to Verify
+
+You see an ```ERR``` in the log, such as
+
+```
+eissing.org: unexpected AUTHZ state %d at https://letsencrypt.org/...
+```
+
+which usually indicates that Let's Encrypt was unable to verify your domain name. The question now is: what is causing this? The following should be checked:
+
+ * _Bugs_: there is a bug affecting ```mod_md``` so that it does something wrong here. Try to delete the intermediate information and reset the sign-up process. Remove the store directory ```$ServerRoot/md/staging/<md_name>``` and reload the server. This causes the sign-up process to restart. If the error goes away, something went sproink here. If it repeats, open an issue here and provide the staging data causing the problem, please.
+ * _Internet_: it may be that Let's Encrypt cannot reach your server. The internet is a strange place and your server might be able to open connections to the outside, but not the other way around. Try connecting to your server with your cell phone without using WLAN. If that does not work, the problem might be your server, the firewall(s), the DSL modem, a router at your provider....
+ * _Ports_: Let's Encrypt will only try to verify your server over ports 80 or 443. One of those need to be open for it. By default, mod_md tries the port 80. Should that not work in your setup, use ```MDPortMap``` to disable it.
+ * _Names_: your Managed Domain normally collects all domain names from ```ServerName``` and ```ServerAlias``` configurations. The certificate requested will be valid for all those names. If you have a single domain name in this list that is not working, the certificate will not be issued. I had once one name which still pointed to an old IP address where I had forgotten to change the DNS record. So, check all domain names with your cell phone.
+
