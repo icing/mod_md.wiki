@@ -10,6 +10,7 @@
 * [MDMember](Directives#mdmember)
 * [MDMembers](Directives#mdmembers)
 * [MDMustStaple](Directives#mdmuststaple)
+* [MDNotifyCmd](Directives#mdnotifycmd)
 * [MDPortMap](Directives#mdportmap)
 * [MDPrivateKeys](Directives#mdprivatekeys)
 * [MDHttpProxy](Directives#mdhttpproxy)
