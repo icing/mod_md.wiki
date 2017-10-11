@@ -81,6 +81,7 @@ will create two separate certificates.
 * [MDDriveMode](#mddrivemode--drive-mode)
 * [MDMember](#mdmember)
 * [MDMembers](#mdmembers)
+* [MDNotifyCmd](#mdnotifycmd)
 * [MDPortMap](#mdportmap)
 * [MDPrivateKeys](#mdprivatekeys)
 * [MDHttpProxy](#mdhttpproxy)
@@ -191,6 +192,13 @@ Defines if ServerName and ServerAlias names of a VirtualHost are automatically a
 Default: `off`
 
 Defines if newly requested certificate should have the OCSP Must Staple flag set or not. If a certificate has this flag, the server is ***required*** to send a OCSP stapling response to every client. This only works if you configure ```mod_ssl``` to generate this (see [SSLUseStapling](https://httpd.apache.org/docs/current/en/mod/mod_ssl.html#sslusestapling) and friends).
+
+## MDNotifyCmd
+
+`MDNotifyCmd <path to executable>`<BR/>
+Default: `none`
+
+Define a program to be called when the certificate of a Managed Domain has been obtained/renewed. The program is given the list of all MD names that have been processed successfully. The program should return 0 to indicate that the notification has been handled successfully.
 
 ## MDPortMap
 
