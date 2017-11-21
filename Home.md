@@ -41,6 +41,14 @@ see something like the following in your log file:
 
 when you then restart the server, the new Let's Encrypt certificate is used by ```your_domain```. Before it expires, ```mod_md``` will obtain a new one and you will see a similar message in your server log.
 
+## What is this about Server Restart?
+
+When ```mod_md``` gets new certificates, they are not immediately live. Instead, ```mod_ssl``` - the module using them for your https: connections, picks them up when the server restarts/reloads. (In case you are not ware: the difference between _restart_ and _reload_ is that the later one does not disturb ongoing connections. Apache calls this also a _graceful_ restart.)
+
+For rather technical reasons (also security related ones) ```mod_md``` is unable to make the server restart/reload by itself. Therefore, once you have it all working and your first certificates are there, it is recommended to reload the server at least once a week, so that renewed certificates are then picked up.
+
+(I'd like to add more admin support in this area. If you have ideas about this, just open an issue and make a proposal!)
+
 ## What do I need to do?
 
 Apart from the installation, you need to configure your server to load ```mod_md``` and tell it where it should take over your ```https``` management. A simple example:
