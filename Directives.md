@@ -18,7 +18,8 @@ Of course, you still need to configure a ```VirtualHost``` (or several) for it t
 
 ```
   ManagedDomain example.org www.example.org
-  
+  ServerAdmin www-admin@example.org
+
   <VirtualHost *:443>
     ServerName example.org
     ServerAlias www.example.org
@@ -36,13 +37,13 @@ You can define one Managed Domain for many names and hosts, such as:
   
   <VirtualHost *:443>
     ServerName a.example.org
-    
+    SSLEngine on
     ...
   </VirtualHost>
 
   <VirtualHost *:443>
     ServerName b.another.com
-    
+    SSLEngine on    
     ...
   </VirtualHost>
 ```
@@ -58,13 +59,13 @@ Also, you do not _have to_ use the same certificate:
   
   <VirtualHost *:443>
     ServerName a.example.org
-    
+    SSLEngine on    
     ...
   </VirtualHost>
 
   <VirtualHost *:443>
     ServerName b.another.com
-    
+    SSLEngine on
     ...
   </VirtualHost>
 ```
