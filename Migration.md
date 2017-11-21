@@ -60,7 +60,7 @@ Assume that this worked (and if not, check [trouble shooting](Trouble) to find o
 
 The first concern you can address by telling ```mod_ssl``` to apply higher security standards. There are tons of example out there how to do that and even a nice [secure configuration generator](https://mozilla.github.io/server-side-tls/ssl-config-generator/) by Mozilla.
 
-In the latest Apache httpd version, there is a short-hand for this:
+In the Apache httpd trunk (so not back ported to any release, yet), there is a short-hand for this:
 
 ```
 SSLPolicy modern
