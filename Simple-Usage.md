@@ -9,7 +9,6 @@ You have a virtual host defined like this:
     ServerName www.your_domain.de
     ServerAlias your_domain.de
     Protocols h2 http/1.1
-
     SSLEngine on
     SSLCertificateFile /etc/mycerts/your_domain.de/fullchain.pem
     SSLCertificateKeyFile /etc/mycerts/your_domain.de/privkey.pem
@@ -24,7 +23,6 @@ ManagedDomain your_domain.de
 <VirtualHost *:443>
     ServerName www.your_domain.de
     ServerAlias your_domain.de
-
     SSLEngine on
     ...
 </VirtualHost>
@@ -40,16 +38,19 @@ ManagedDomain your_domain.de your_other_domain.com even_more.org
 
 <VirtualHost *:443>
     ServerName your_domain.de
+    SSLEngine on
     ...
 </VirtualHost>
 
 <VirtualHost *:443>
     ServerName your_other_domain.com
+    SSLEngine on
     ...
 </VirtualHost>
 
 <VirtualHost *:443>
     ServerName even_more.org
+    SSLEngine on
     ...
 </VirtualHost>
 ```
@@ -70,7 +71,6 @@ ManagedDomain your_domain.de www.your_domain.de mail.your_domain.de
 <VirtualHost *:443>
     ServerName www.your_domain.de
     ServerAlias your_domain.de
-
     SSLEngine on
     ...
 </VirtualHost>
