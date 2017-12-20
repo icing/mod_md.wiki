@@ -128,7 +128,7 @@ Currently implemented are `tls-sni-01` and `http-01` challenge methods.
 Default: `empty` to force manually accepting agreement
 
 Currently no default. You ***MUST*** manually add (and thus accept) the agreement.
-For LetsEncrypt the current agremeement is `https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf`
+For LetsEncrypt the current agremeement is `https://letsencrypt.org/documents/LE-SA-v1.2-November-15-2017.pdf`
 
 When you use ```mod_md``` you become a customer of the CA (e.g. Let's Encrypt) and that means you need to read and agree to their Terms of Service, so that you understand what they offer and what they might exclude or require from you. It's a legal thing.
 
@@ -137,7 +137,7 @@ When you use ```mod_md``` you become a customer of the CA (e.g. Let's Encrypt) a
 ```
 MDCertificateAgreement <url-of-terms-of-service>
 ```
-In case of Let's Encrypt, their current [Terms of Service are here](https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf). Those terms might (and probably will) change over time. So, the certificate renewal might require you to update this agreement URL.
+In case of Let's Encrypt, their current [Terms of Service are here](https://letsencrypt.org/documents/LE-SA-v1.2-November-15-2017.pdf). Those terms might (and probably will) change over time. So, the certificate renewal might require you to update this agreement URL.
 
 ## MDCertificateAuthority
 
