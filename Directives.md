@@ -5,7 +5,7 @@ Regular mod_md documentation can be found in [Apache httpd 'trunk'](https://http
 When all is done as I would like it to be, you just add a single line to your Apache config and that's it. Suppose you own the domains ```example.org``` and ```www.example.org``` and have an Apache reachable under this domain, then you'd add
 
 ```
-  ManagedDomain example.org
+  MDomain example.org
 ```
 to your Apache configuration and ```mod_md``` will get you a certificate from Let's Encrypt, install it in your file system and restart the server to activate it. It will the peridically 
 check if all is fine and, 14 days before the certificate expires, get you a new one.
@@ -17,7 +17,7 @@ check if all is fine and, 14 days before the certificate expires, get you a new 
 Of course, you still need to configure a ```VirtualHost``` (or several) for it that defines which resources/applications are served and what security restrictions you have etc. So, a more complete config example would look like this:
 
 ```
-  ManagedDomain example.org www.example.org
+  MDomain example.org www.example.org
   ServerAdmin www-admin@example.org
 
   <VirtualHost *:443>
@@ -33,7 +33,7 @@ Of course, you still need to configure a ```VirtualHost``` (or several) for it t
 You can define one Managed Domain for many names and hosts, such as:
 
 ```
-  ManagedDomain a.example.org b.another.com
+  MDomain a.example.org b.another.com
   
   <VirtualHost *:443>
     ServerName a.example.org
@@ -49,13 +49,13 @@ You can define one Managed Domain for many names and hosts, such as:
 ```
 and ```mod_md``` will retrieve one certificate that works for both of them.
 
-You want to use that certificate also for you mail server? Just add its domain name and the certificate will also be made to work for that one. The names you specify as ```ManagedDomain``` do not have to be _all_ used by your web server (caveat: if none is used, ```mod_md``` will be lazy and skip it).
+You want to use that certificate also for you mail server? Just add its domain name and the certificate will also be made to work for that one. The names you specify as ```MDomain``` do not have to be _all_ used by your web server (caveat: if none is used, ```mod_md``` will be lazy and skip it).
 
 Also, you do not _have to_ use the same certificate:
 
 ```
-  ManagedDomain a.example.org
-  ManagedDomain b.another.com
+  MDomain a.example.org
+  MDomain b.another.com
   
   <VirtualHost *:443>
     ServerName a.example.org
@@ -73,8 +73,8 @@ will create two separate certificates.
 
 # Directives
 
-* [ManagedDomain](#manageddomain)
-* [\<ManagedDomain\>](#manageddomain--md-specific-settings)
+* [MDomain](#manageddomain)
+* [\<MDomainSet\>](#manageddomain--md-specific-settings)
 * [MDCAChallenges](#mdcachallenges)
 * [MDCertificateAgreement](##mdcertificateagreement--terms-of-service)
 * [MDCertificateAuthority](#mdcertificateauthority)
@@ -89,26 +89,26 @@ will create two separate certificates.
 * [MDRenewWindow](#mdrenewwindow--when-to-renew)
 * [MDStoreDir](#mdstoredir)
 
-## ManagedDomain
+## MDomain
 
 ***Define list of domain names that belong to one group***<BR/>
-`ManagedDomain dns-name [ other-dns-name... ]`
+`MDomain dns-name [ other-dns-name... ]`
 
-Can be repeated multiple times. All dns-names listed in a ManagedDomain will be Subject Alternative Names in the certificate.
+Can be repeated multiple times. All dns-names listed in a MDomain will be Subject Alternative Names in the certificate.
 
-## \<ManagedDomain\> / MD Specific Settings
+## \<MDomainSet\> / MD Specific Settings
 
 ***Container for directives applied to the same managed domains***<BR/>
-`<ManagedDomain dns-name [ other-dns-name... ]>...</ManagedDomain>`
+`<MDomainSet dns-name [ other-dns-name... ]>...</MDomainSet>`
 
 All the configuration settings discussed should be done in the global server configuration. But you can still make settings _specific_ to a particular Managed Domain:
 
 ```
-<ManagedDomain example.org>
+<MDomainSet example.org>
     MDMember www.example.org
     MDDriveMode manual
     MDCertificateAuthority   https://someotherca.com/ACME
-</ManagedDomain>
+</MDomainSet>
 ```
 
 This allows you to have one domain from Let's Encrypt and a second from some other provider. Or also Let's Encrypt, but using another protocol (version).
@@ -177,7 +177,7 @@ where, unsurprisingly, ```mod_md``` will do its best to automate everything. The
 ***Additional hostname for the managed domain***<BR/>
 `MDMember hostname`
 
-Alternative to `ManagedDomain`
+Alternative to `MDomain`
 
 ## MDMembers
 
@@ -277,9 +277,9 @@ You can achieve the same with ```mod_alias``` and some ```Redirect``` configurat
 If you set this globally, it applies to all managed domains. If you want it for a specific domain only, use
 
 ```
-<ManagedDomain xxx.yyy>
+<MDomainSet xxx.yyy>
   MDRequireHttps permanent
-</ManagedDomain>
+</MDomainSet>
 ```
 
 ### Permanent and Security
