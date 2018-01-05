@@ -17,3 +17,4 @@
 * [MDRenewWindow](Directives#mdrenewwindow--when-to-renew)
 * [MDRequireHttps](Directives#mdrequirehttps)
 * [MDStoreDir](Directives#mdstoredir)
+* [MDBaseServer](Directives#mdbaseserver)
