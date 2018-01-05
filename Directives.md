@@ -297,6 +297,13 @@ Default: `md`
 This is where `mod_md` will store all the files (i.e. account key, private keys and certs etc.)<BR/>
 The path is relevant to `ServerRoot`.
 
+## MDBaseServer
+
+`MDBaseServer on|off`<BR/>
+Default: `off`
+
+Controls if the base server, the one outside all ```VirtualHost```s should be managed by ```mod_md``` or not. Default is to not do this, for the very reason that it may have confusing side-effects. It is recommended that you have virtual hosts for all managed domains and do not rely on the global, fallback server configuration.
+
 ## ServerAdmin / Contact Information
 
 Also, the ACME protocol requires you to give a contact url when you sign up. Currently, Let's Encrypt wants an email address (and it will use it to inform you about renewals or changed terms of service). ```mod_md``` uses the ```ServerAdmin``` email in your Apache configuration, so please specify the correct address there.
