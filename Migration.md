@@ -86,28 +86,3 @@ MDRequireHttps permanent
 
 This gives users better performance and improved security as they start using ```https:``` links only.
 
-## Simplify
-
-When this all worked and your visitors are happy, you may want to cleanup your configuration a bit. With a modern (development, not yet released) Apache httpd, you may fold the 2 ```VirtualHost```s back into one:
-
-```
-Listen 80
-Listen 443
-
-# stuff provided by your default installation
-Include global-and-module-stuff.conf
-
-SSLPolicy modern
-SSLEngine *:443
-
-ManagedDomain www.mydomain.org
-MDRequireHttps permanent
-
-<VirtualHost *:443 *:80>
-   ServerName www.mydomain.org
-   DocumentRoot "mydomain/htdocs"
-   ...
-</VirtualHost>
-```
-
-For this to work, you need to give address wildcards to ```SSLEngine```. Please check your server documentation if that feature is already included.
