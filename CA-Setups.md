@@ -46,17 +46,17 @@ What do you do when you want one managed domain from Let's Encrypt and another
 from somewhere else? The configuration directives shown above can only be used
 in the _global_ config part and apply to all managed domains.
 
-Well, there is also ```ManagedDomain``` as a section. So you can write:
+Well, there is also a section command. You can write:
 
 ```
-<ManagedDomain your_test_domain.de>
+<MDomainSet your_test_domain.de>
   MDMember www.your_test_domain.de
   MDCertificateAuthority https://acme-staging.api.letsencrypt.org/directory
-</ManagedDomain>
+</MDomainSet>
 
-<ManagedDomain your_real_domain.de>
+<MDomainSet your_real_domain.de>
   MDCertificateAuthority https://acme-v01.api.letsencrypt.org/directory
-</ManagedDomain>
+</MDomainSet>
 ```
 This makes ```mod_md``` use the _staging_ are from Let's Encrypt for your test domain and the real CA service (the one that makes green locks in browsers) for your real domain. This is nice for testing things, since staging is less strict in its rate limitations (before they lock you out).
 
