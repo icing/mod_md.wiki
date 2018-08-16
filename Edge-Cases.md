@@ -11,8 +11,8 @@ You cannot use the same domain name in 2 or more MDs. That will be an error and
 your server will refuse to start.
 
 ```
-ManagedDomain www.xxx.org bla.yyy.org
-ManagedDomain www.yyy.org bla.yyy.org
+MDomain www.xxx.org bla.yyy.org
+MDomain www.yyy.org bla.yyy.org
 ```
 will not work.
 
@@ -21,7 +21,7 @@ will not work.
 By default, a MD always accumulates all ```ServerName``` and ```ServerAlias``` domain names of all ```VirtualHost```s that it matches:
 
 ```
-ManagedDomain www.xxx.org
+MDomain www.xxx.org
 <VirtualHost *:443>
   ServerName  www.xxx.org
   ServerAlias xxx.org
@@ -29,7 +29,7 @@ ManagedDomain www.xxx.org
 ```
 will obtain a certificate matching _both_ www.xxx.org and xxx.org. The following, however, will _not_ work:
 ```
-ManagedDomain www.xxx.org manual
+MDomain www.xxx.org manual
 <VirtualHost *:443>
   ServerName  www.xxx.org
   ServerAlias xxx.org
