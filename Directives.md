@@ -258,7 +258,7 @@ Expired certificates will continue being used until a replacement is available. 
 
 ## MDRequireHttps
 
-This is a convenience directive to ease ```http:``` to ```https:``` migration of your Managed Domains. With
+This is a directive to ease ```http:``` to ```https:``` migration of your Managed Domains. With
 
 ```
 MDRequireHttps temporary
@@ -270,7 +270,7 @@ you announce that you want all traffic via ```http:``` URLs to be _redirected_ t
 MDRequireHttps permanent
 ```
 
-***This only works if your domains are reachable on the standard https port 443!***
+***This only works if your domains are reachable on the standard https port 443! ***
 
 You can achieve the same with ```mod_alias``` and some ```Redirect``` configuration, basically. If you do it yourself, please make sure to exclude the paths ```/.well-known/*``` from your redirection, otherwise ```mod_md``` might have trouble signing on new certificates.
 
@@ -281,6 +281,8 @@ If you set this globally, it applies to all managed domains. If you want it for 
   MDRequireHttps permanent
 </MDomainSet>
 ```
+
+You still need to define a VirtualHost for port 80. If that does not exist, no redirects will happen. 
 
 ### Permanent and Security
 
