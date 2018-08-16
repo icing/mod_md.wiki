@@ -18,7 +18,7 @@ You have a virtual host defined like this:
 then you could change it to this:
 
 ```
-ManagedDomain your_domain.de
+MDomain your_domain.de
 
 <VirtualHost *:443>
     ServerName www.your_domain.de
@@ -27,14 +27,14 @@ ManagedDomain your_domain.de
     ...
 </VirtualHost>
 ```
-The ```SSLCertificate*``` configurations are gone and you added a ```ManagedDomain``` with a list of host names.
+The ```SSLCertificate*``` configurations are gone and you added a ```MDomain``` with a list of host names.
 
 ### There can be many
 
 You can make 1 Managed Domain (MD) for several virtual hosts, like this:
 
 ```
-ManagedDomain your_domain.de your_other_domain.com even_more.org
+MDomain your_domain.de your_other_domain.com even_more.org
 
 <VirtualHost *:443>
     ServerName your_domain.de
@@ -66,7 +66,7 @@ So, slice the domains you have into some meaningful groups and what the certific
 Some people, myself included, like to use these certificates also for their mail server. This is fine, since not all names in a MD are checked if they are actually used in a ```VirtualHost```. Example:
 
 ```
-ManagedDomain your_domain.de www.your_domain.de mail.your_domain.de
+MDomain your_domain.de www.your_domain.de mail.your_domain.de
 
 <VirtualHost *:443>
     ServerName www.your_domain.de
