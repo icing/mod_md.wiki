@@ -70,7 +70,7 @@ You have a virtual host defined like this:
 then you could change it to this:
 
 ```
-ManagedDomain your_domain.de
+MDomain your_domain.de
 
 <VirtualHost *:443>
     ServerName www.your_domain.de
@@ -81,7 +81,7 @@ ManagedDomain your_domain.de
     ...
 </VirtualHost>
 ```
-The ```SSLCertificate*``` configurations are gone and you added a ```ManagedDomain``` with a host name.
+The ```SSLCertificate*``` configurations are gone and you added a ```MDomain``` with a host name.
 
 More examples and other documentation you can find in the usage topics above.
 
