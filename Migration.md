@@ -35,7 +35,7 @@ Listen 443
 # stuff provided by your default installation
 Include global-and-module-stuff.conf
 
-ManagedDomain www.mydomain.org
+MDomain www.mydomain.org
 
 <VirtualHost *:80>
    ServerName www.mydomain.org
