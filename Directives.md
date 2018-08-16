@@ -73,8 +73,8 @@ will create two separate certificates.
 
 # Directives
 
-* [MDomain](#manageddomain)
-* [\<MDomainSet\>](#manageddomain--md-specific-settings)
+* [MDomain](#mdomain)
+* [\<MDomainSet\>](#mdomainset--md-specific-settings)
 * [MDCAChallenges](#mdcachallenges)
 * [MDCertificateAgreement](##mdcertificateagreement--terms-of-service)
 * [MDCertificateAuthority](#mdcertificateauthority)
