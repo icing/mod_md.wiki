@@ -1,7 +1,7 @@
 ## Directives
 
-* [MDomain](Directives#manageddomain)
-* [\<MDomainSet\>](Directives#manageddomain--md-specific-settings)
+* [MDomain](Directives#mdomain)
+* [\<MDomainSet\>](Directives#mdomainset--md-specific-settings)
 * [MDCAChallenges](Directives#mdcachallenges)
 * [MDCertificateAgreement](Directives#mdcertificateagreement--terms-of-service)
 * [MDCertificateAuthority](Directives#mdcertificateauthority)
