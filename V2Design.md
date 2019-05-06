@@ -82,6 +82,6 @@ one in ```mod_ssl```. Because we want to ship this in an Apache 2.4.x release th
 to stay backward compatible. Also, a new implementation may have a bug or two, so sites admins
 may want to enable it in a controlled way, for a chosen number of their domains at first.
 
-
-
+The new OCSP stapling will use existing configuration of ```mod_md```. For example, the
+proxy settings will apply.
 
