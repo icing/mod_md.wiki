@@ -40,5 +40,19 @@ your ACME challenges. Google and duckduckgo are your friends.
 
 ### tls challenges
 
+The ACMEv1 protocol originally had a TLS challenge method (by that I mean LE opens a TLS
+connection against your Apache and expects certain things), but common setups at shared hosting
+providers made it possible to steal domain certificates from other users. So that was then
+quickly disabled for most users.
+
+And that left only ```http-01``` challenges available to users. Which means your Apache has
+to listen on port 80 for outside requests. Some people do not want that for various reasons
+and had been rather sad when TLS based challenges disappeared.
+
+A new TLS challenge was invented named ```tls-alpn-01``` which overcomes the previous weakness
+and that is used by LE in ACMEv2. This will then also be availabe in ```mod_md``` version 2.
+
+
+
 
 ## OCSP Stapling
