@@ -77,6 +77,9 @@ configurable percentage of lifetime. Say an answer is valid for 3 days and the r
 set a 30%, ```mod_md``` would start contacting the CA one day before expiration. That would
 mean an OCSP outage of almost 24 hours will not affect your site.
 
+Also, OCSP responses in ```mod_md``` will be stored in the file system and survive 
+server restarts.
+
 The new OCSP stapling implementation will be available as an alternative to the existing
 one in ```mod_ssl```. Because we want to ship this in an Apache 2.4.x release that needs
 to stay backward compatible. Also, a new implementation may have a bug or two, so sites admins
@@ -84,4 +87,3 @@ may want to enable it in a controlled way, for a chosen number of their domains 
 
 The new OCSP stapling will use existing configuration of ```mod_md```. For example, the
 proxy settings will apply.
-
