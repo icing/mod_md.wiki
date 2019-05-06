@@ -10,6 +10,7 @@ This wiki documents features of ```mod_md``` and offers help in using it. Discus
  * [CA Setups](CA-Setups)
  * [Command Line](Command-Line)
  * [All Directives](Directives)
+ * [Version 2 Design](V2Design)
 
 
 ### Security
