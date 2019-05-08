@@ -17,7 +17,7 @@ There are subtle differences between the procotols where ```mod_md``` needs to a
 a user's point of view they are not very relevant, ***however***:
 
  * wildcard certificates from Let's Encrypt are only available via ACMEv2.
- * TLS challenges are also only available in ACMEv2. 
+ * TLS challenges will only be available in version 2. 
 
 ### wildcard certificates
 
@@ -50,7 +50,8 @@ to listen on port 80 for outside requests. Some people do not want that for vari
 and had been rather sad when TLS based challenges disappeared.
 
 A new TLS challenge was invented named ```tls-alpn-01``` which overcomes the previous weakness
-and that is used by LE in ACMEv2. This will then also be availabe in ```mod_md``` version 2.
+and that is used by LE in ACMEv2 ***and***, as @cpu pointed out, ACMEv1. But 1.x ```mod_md```
+does not support it. This will then also be available in ```mod_md``` version 2.
 
 
 ## OCSP Stapling
